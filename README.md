@@ -2,7 +2,7 @@
 
 Official Android SDK for verified App Links, deterministic Play Install Referrer attribution, analytics, identity, and deployless Experiences.
 
-> `0.5.0-alpha.1` · Mobile Protocol V4 · Experiences Protocol V2 · SDK Test Session V2 · minSdk 23 · compileSdk 36 · Java 17
+> `0.5.0-alpha.2` · Mobile Protocol V4 · Experiences Protocol V2 · SDK Test Session V2 · minSdk 23 · compileSdk 36 · Java 17
 
 ## Install
 
@@ -10,7 +10,7 @@ Pin the alpha exactly:
 
 ```kotlin
 dependencies {
-    implementation("co.wetus:wts-sdk:0.5.0-alpha.1")
+    implementation("co.wetus:wts-sdk:0.5.0-alpha.2")
 }
 ```
 

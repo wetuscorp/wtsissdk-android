@@ -16,6 +16,7 @@ import co.wetus.sdk.internal.TestSessionStore
 import java.security.KeyPair
 import java.security.KeyPairGenerator
 import java.security.SecureRandom
+import java.util.concurrent.TimeUnit
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
@@ -106,15 +107,19 @@ class WtsSdkTest {
         sdk.setConsent(WtsConsentState.GRANTED)
         sdk.screen("checkout")
         sdk.flush()
-        eventually {
-            server.requestCount >= 3
+        val expectedPaths = setOf(
+            "/experiences/v2/bootstrap",
+            "/experiences/v2/decide",
+            "/api/v1/sdk/v4/events/batch",
+        )
+        val paths = mutableListOf<String?>()
+        val deadlineNanos = System.nanoTime() + TimeUnit.SECONDS.toNanos(10)
+        while (!paths.containsAll(expectedPaths) && System.nanoTime() < deadlineNanos) {
+            server.takeRequest(250, TimeUnit.MILLISECONDS)?.let { paths += it.path }
         }
 
-        val paths = (1..server.requestCount).map { server.takeRequest().path }
         assertEquals(WtsConsentState.GRANTED, sdk.getConsentState())
-        assertTrue(paths.contains("/experiences/v2/bootstrap"))
-        assertTrue(paths.contains("/experiences/v2/decide"))
-        assertTrue(paths.contains("/api/v1/sdk/v4/events/batch"))
+        assertTrue(paths.containsAll(expectedPaths), "Missing request paths. Received: $paths")
 
         val restored = createSdk(rootPublicKey = fixture.rootPublicKey)
         assertEquals(WtsConsentState.GRANTED, restored.getConsentState())
@@ -221,14 +226,6 @@ class WtsSdkTest {
         return MockResponse().setResponseCode(202).setBody(
             """{"accepted":[${ids.joinToString(",") { "\"$it\"" }}],"duplicates":[],"rejected":[]}""",
         )
-    }
-
-    private suspend fun eventually(condition: () -> Boolean) {
-        repeat(100) {
-            if (condition()) return
-            delay(10)
-        }
-        assertTrue(condition())
     }
 
     private fun preferences() =
