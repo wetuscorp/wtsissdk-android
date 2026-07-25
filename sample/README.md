@@ -1,6 +1,6 @@
 # wts.is Android sample
 
-The sample follows the `0.5.0-alpha.1` integration: configure once, persist a unified consent decision, and continue sending existing events. Experiences are selected remotely and rendered automatically; the host does not add campaign keys.
+The sample follows the `0.5.0-alpha.2` integration: configure once, persist a unified consent decision, and continue sending existing events. Experiences are selected remotely and rendered automatically; the host does not add campaign keys.
 
 For SDK Test Session V2, route a dashboard pairing URL through `joinTestSession` before normal `handle` processing:
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.0-alpha.2
+
+- Versioned the canonical production Experiences root public key directly in
+  Android source so Maven AAR and source builds use identical trust material.
+- Removed release-time BuildConfig key injection; CI now verifies the committed
+  Ed25519 SPKI fingerprint without mutating the artifact.
+- Public APIs and Experiences Protocol V2 fixtures are unchanged.
+
 ## 0.4.0-alpha.1
 
 - Verified Experiences bootstrap manifests with keyed Ed25519 signatures over

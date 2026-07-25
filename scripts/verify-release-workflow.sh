@@ -6,11 +6,14 @@ ruby -ryaml -e '
   release = workflow.fetch("jobs").fetch("release")
   steps = release.fetch("steps")
 
-  root_key = release.fetch("env").fetch("ORG_GRADLE_PROJECT_wtsExperienceRootPublicKey")
-  abort "Release must inject the Experience root public key" unless root_key.include?("WTS_EXPERIENCE_ROOT_PUBLIC_KEY")
+  root_key = release.fetch("env").fetch("WTS_EXPERIENCE_ROOT_PUBLIC_KEY")
+  abort "Release must verify against the configured public root" unless root_key.include?("WTS_EXPERIENCE_ROOT_PUBLIC_KEY")
 
   verify = steps.find { |step| step["name"] == "Verify tag and contracts" }
-  abort "Release must validate the Experience root public key" unless verify && verify.fetch("run").include?("openssl pkey -pubin")
+  abort "Release must validate the committed Experience root" unless verify && verify.fetch("run").include?("scripts/verify-release-root.sh")
+
+  artifacts = steps.find { |step| step["name"] == "Test and assemble release artifacts" }
+  abort "Release must verify the root inside the assembled AAR" unless artifacts && artifacts.fetch("run").include?("scripts/verify-aar-root.sh")
 
   registry = steps.find { |step| step["id"] == "maven_registry" }
   abort "Missing Maven Central registry preflight" unless registry

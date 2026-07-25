@@ -26,6 +26,7 @@ import co.wetus.sdk.internal.ExperienceManifestVerifier
 import co.wetus.sdk.internal.ExperienceRenderer
 import co.wetus.sdk.internal.ExperienceRenderHandle
 import co.wetus.sdk.internal.ExperienceRenderDismissReason
+import co.wetus.sdk.internal.ExperienceTrust
 import co.wetus.sdk.internal.ExperienceTriggerWire
 import co.wetus.sdk.internal.IdentityContext
 import co.wetus.sdk.internal.IdentityMutationBatch
@@ -104,7 +105,7 @@ class WtsSdk internal constructor(
     private val testSessionStore: TestSessionStore,
     private val referrerSource: ReferrerSource,
     private val experienceClockMillis: () -> Long = System::currentTimeMillis,
-    private val experienceRootPublicKey: String = BuildConfig.WTS_EXPERIENCE_ROOT_PUBLIC_KEY,
+    private val experienceRootPublicKey: String = ExperienceTrust.ROOT_PUBLIC_KEY,
 ) {
     private val appContext = context.applicationContext
     private val preferences = appContext.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE)
@@ -2331,7 +2332,7 @@ class WtsSdk internal constructor(
     }
 
     companion object {
-        const val VERSION = "0.5.0-alpha.1"
+        const val VERSION = "0.5.0-alpha.2"
         private const val PREFERENCES = "co.wetus.wts-sdk.v0.5"
         private const val LEGACY_PREFERENCES = "co.wetus.wts-sdk"
         private const val CONSENT_KEY_PREFIX = "consent:"
