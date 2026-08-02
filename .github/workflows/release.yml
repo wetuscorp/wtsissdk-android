@@ -12,7 +12,7 @@ jobs:
       WTS_EXPERIENCE_ROOT_PUBLIC_KEY: ${{ vars.WTS_EXPERIENCE_ROOT_PUBLIC_KEY }}
     steps:
       - uses: actions/checkout@v5
-      - uses: actions/setup-java@v5
+      - uses: actions/setup-java@v5.6.0
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v5
       - name: Verify tag and contracts
