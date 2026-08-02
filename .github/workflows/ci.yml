@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-java@v5
         with: { distribution: temurin, java-version: '17' }
-      - uses: gradle/actions/setup-gradle@v5
+      - uses: gradle/actions/setup-gradle@v6.2.0
       - run: chmod +x gradlew scripts/verify-contracts.sh scripts/verify-release-root.sh scripts/verify-release-workflow.sh scripts/verify-aar-root.sh && scripts/verify-contracts.sh && scripts/verify-release-root.sh && scripts/verify-release-workflow.sh
       - run: ./gradlew :sdk:testDebugUnitTest :sdk:lintDebug :sample:assembleDebug :sdk:assembleRelease :sdk:publishToMavenLocal
       - run: scripts/verify-aar-root.sh
